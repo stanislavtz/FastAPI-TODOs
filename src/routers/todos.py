@@ -2,9 +2,23 @@ from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Path
 from starlette import status
+from pydantic import BaseModel, Field
 
 from database import db_dependency
-from models import Todo, TodoRequest
+from models import Todo
+
+
+class TodoRequest(BaseModel):
+    title: str = Field(min_length=3)
+    description: str = Field(min_length=3, max_length=100)
+    priority: int = Field(gt=0, lt=6)
+    completed: bool = Field(default=False)
+    created_at: datetime
+    updated_at: datetime
+    created_by: str = Field(min_lenght= 3, efault="User")
+    updated_by: str
+    user_id: int = Field(gt=0)
+
 
 router = APIRouter()
 

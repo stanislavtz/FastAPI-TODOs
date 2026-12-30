@@ -1,8 +1,5 @@
 from datetime import datetime
-
-from pydantic import BaseModel, Field
 from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey
-
 from database import Base
 
 
@@ -21,18 +18,6 @@ class Todo(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
 
 
-class TodoRequest(BaseModel):
-    title: str = Field(min_length=3)
-    description: str = Field(min_length=3, max_length=100)
-    priority: int = Field(gt=0, lt=6)
-    completed: bool = Field(default=False)
-    created_at: datetime
-    updated_at: datetime
-    created_by: str = Field(min_lenght= 3, efault="User")
-    updated_by: str
-    user_id: int = Field(gt=0)
-
-
 class User(Base):
     __tablename__ = "users"
 
@@ -42,10 +27,9 @@ class User(Base):
     email = Column(String, unique=True, index=True)
     username = Column(String, nullable=False, unique=True, index=True )
     password = Column(String, nullable=False)
+    is_active = Column(Boolean, default=True)
+    role = Column(String)
     created_at = Column(DateTime, default=datetime.now())
     updated_at = Column(DateTime)
     created_by = Column(String, default="User")
     updated_by = Column(String)
-
-
-

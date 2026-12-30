@@ -20,7 +20,7 @@ This is an educational project based on the lessons of the Udemy course "[FastAP
 | Web framework   | FastAPI (with `fastapi[standard]`)           |
 | ORM             | SQLAlchemy 2.x                               |
 | Validation      | Pydantic (bundled with FastAPI)              |
-| Database        | SQLite (`src/todos.db`)                      |
+| Database        | SQLite (`src/todos_app.db`)                      |
 | Package manager | [uv](https://docs.astral.sh/uv/)             |
 
 ## Project Structure
@@ -34,7 +34,7 @@ FastAPI_TODOs/
 │   ├── main.py           # FastAPI app and API endpoints
 │   ├── models.py         # SQLAlchemy models (Todo, User) and Pydantic request model (TodosRequest)
 │   ├── database.py       # Engine, session factory and declarative Base
-│   ├── todos.db          # SQLite database file (created/used at runtime)
+│   ├── todos_app.db          # SQLite database file (created/used at runtime)
 │   └── fastapi_todos/
 │       └── __init__.py   # Package entry point (placeholder `main()`)
 ```
@@ -158,5 +158,5 @@ curl -X DELETE http://127.0.0.1:8000/todos/1
 ## Development Notes
 
 - Dependencies are managed in `pyproject.toml`; `uv.lock` pins exact versions, so keep it committed for reproducible installs.
-- The database file `src/todos.db` is git-ignored (`*.db`). Delete it to start with an empty database; tables are recreated on the next start.
+- The database file `src/todos_app.db` is git-ignored (`*.db`). Delete it to start with an empty database; tables are recreated on the next start.
 - Ruff is used locally (`.ruff_cache/` is present), but no lint configuration is committed.
