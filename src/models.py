@@ -30,6 +30,6 @@ class User(Base):
     is_active = Column(Boolean, default=True)
     role = Column(String)
     created_at = Column(DateTime, default=datetime.now())
-    updated_at = Column(DateTime)
     created_by = Column(String, default="User")
+    updated_at = Column(DateTime)
     updated_by = Column(String)
