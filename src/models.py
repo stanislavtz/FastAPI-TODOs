@@ -1,8 +1,9 @@
+from datetime import datetime
+
 from pydantic import BaseModel, Field
+from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey
 
 from database import Base
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, ForeignKey
-from datetime import datetime
 
 
 class Todo(Base):
@@ -20,7 +21,7 @@ class Todo(Base):
     user_id = Column(Integer, ForeignKey("users.id"))
 
 
-class TodosRequest(BaseModel):
+class TodoRequest(BaseModel):
     title: str = Field(min_length=3)
     description: str = Field(min_length=3, max_length=100)
     priority: int = Field(gt=0, lt=6)
