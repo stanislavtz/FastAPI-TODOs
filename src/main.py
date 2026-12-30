@@ -25,7 +25,7 @@ db_dependency = Annotated[Session, Depends(get_db)]
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to TODOs API"}
+    return {"message": "Welcome to FastAPI - TODOs app"}
 
 
 @app.get("/todos", status_code=status.HTTP_200_OK)
