@@ -3,6 +3,7 @@ from datetime import datetime
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 from starlette import status
+from pwdlib import PasswordHash
 
 from database import db_dependency
 from models import User
@@ -23,9 +24,20 @@ class CreateUserRequest(BaseModel):
 
 router = APIRouter()
 
+password_hash = PasswordHash.recommended()
+
+
+def hash_password(password: str) -> str:
+    return password_hash.hash(password)
+
+
+def compare_hashed_password(password: str, hashed_password: str) -> bool:
+    return password_hash.verify(password, hashed_password)
+
+
 @router.post("/register", status_code=status.HTTP_201_CREATED)
 async def register(db: db_dependency, user_request: CreateUserRequest):
-    hashed_password = "asdqweasd"
+    hashed_password = hash_password(user_request.password)
     new_user = User(**user_request.model_dump())
     new_user.is_active = True
     new_user.password = hashed_password
